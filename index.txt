@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingrid Castilioni | Nutricionista da Mulher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#5b4a56;
+      --green-soft:#8b7781;
+      --gold:#d4a491;
+      --sand:#f4ebe8;
+      --cream:#fcf8f6;
+      --white:#ffffff;
+      --text:#2d2830;
+      --muted:#746b72;
+      --serif:'Cormorant Garamond',serif;
+      --sans:'Montserrat',sans-serif;
+      --shadow:0 28px 70px rgba(91,74,86,.12);
+      --transition:all .35s cubic-bezier(.25,1,.5,1);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:var(--sans);
+      background:var(--cream);
+      color:var(--text);
+      line-height:1.65;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block;}
+    a{text-decoration:none;}
+    .container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      background:var(--green);
+      color:var(--white);
+      padding:18px 34px;
+      border:1px solid var(--green);
+      border-radius:2px;
+      text-transform:uppercase;
+      letter-spacing:1.7px;
+      font-size:12px;
+      font-weight:700;
+      transition:var(--transition);
+      box-shadow:0 16px 34px rgba(91,74,86,.16);
+    }
+    .btn:hover{background:transparent;color:var(--green);transform:translateY(-3px);box-shadow:0 18px 38px rgba(91,74,86,.10);}
+    .btn svg{fill:currentColor;flex-shrink:0;}
+
+    .tag{
+      display:block;
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:4px;
+      font-size:11px;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+    .title{
+      font-family:var(--serif);
+      color:var(--green);
+      font-size:48px;
+      line-height:1.12;
+      font-weight:300;
+      margin-bottom:20px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:16px;
+      font-weight:300;
+      max-width:680px;
+      margin-bottom:40px;
+    }
+    section{padding:88px 0;position:relative;}
+
+    header{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:10;
+      padding:34px 0;
+    }
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .logo{
+      font-family:var(--serif);
+      color:var(--green);
+      font-size:27px;
+      letter-spacing:1.4px;
+      font-weight:400;
+    }
+    .crn{font-size:12px;color:var(--green-soft);letter-spacing:1px;font-weight:500;}
+
+    .hero{
+      min-height:96vh;
+      display:flex;
+      align-items:center;
+      padding-top:168px;
+      padding-bottom:88px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212,164,145,.18), transparent 34%),
+        linear-gradient(180deg,#f7ede9 0%, var(--cream) 100%);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:78px;
+      align-items:center;
+    }
+    .hero h1{
+      font-family:var(--serif);
+      color:var(--green);
+      font-size:64px;
+      line-height:1.08;
+      font-weight:300;
+      margin-bottom:24px;
+    }
+    .hero h1 em{font-style:italic;}
+    .hero p{
+      color:var(--muted);
+      font-size:17px;
+      font-weight:300;
+      max-width:580px;
+      margin-bottom:34px;
+    }
+    .hero-proof{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:42px;
+      padding-top:30px;
+      border-top:1px solid rgba(212,164,145,.30);
+      max-width:640px;
+    }
+    .proof-item strong{
+      display:block;
+      font-family:var(--serif);
+      color:var(--green);
+      font-size:33px;
+      line-height:1;
+      font-weight:400;
+      margin-bottom:8px;
+    }
+    .proof-item span{font-size:12px;color:var(--muted);letter-spacing:.4px;line-height:1.35;display:block;}
+
+    .portrait-wrap{position:relative;display:flex;justify-content:center;}
+    .portrait-frame{
+      width:100%;
+      max-width:430px;
+      aspect-ratio:4/5;
+      border-radius:220px 220px 6px 6px;
+      overflow:hidden;
+      border:9px solid var(--white);
+      box-shadow:var(--shadow);
+      background:var(--sand);
+    }
+    .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 6s ease;}
+    .portrait-wrap:hover img{transform:scale(1.05);}
+    .floating-card{
+      position:absolute;
+      left:4%;
+      bottom:36px;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(12px);
+      padding:20px 22px;
+      border-left:3px solid var(--gold);
+      box-shadow:0 20px 45px rgba(91,74,86,.10);
+      max-width:290px;
+    }
+    .floating-card strong{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--green);display:block;line-height:1.1;margin-bottom:6px;}
+    .floating-card span{font-size:12px;color:var(--muted);line-height:1.45;display:block;}
+
+    .pain{background:var(--white);}
+    .center{text-align:center;display:flex;flex-direction:column;align-items:center;}
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:26px;
+    }
+    .card{
+      background:var(--cream);
+      border:1px solid rgba(91,74,86,.05);
+      padding:40px 34px;
+      border-radius:4px;
+      transition:var(--transition);
+    }
+    .card:hover{transform:translateY(-7px);background:var(--white);border-color:rgba(212,164,145,.38);box-shadow:0 26px 52px rgba(91,74,86,.06);}
+    .icon{color:var(--gold);margin-bottom:24px;}
+    .card h3{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--green);font-weight:400;margin-bottom:14px;}
+    .card p{font-size:14px;color:var(--muted);font-weight:300;line-height:1.65;}
+
+    .method{background:var(--cream);}
+    .split{
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:88px;
+      align-items:center;
+    }
+    .image-box{position:relative;}
+    .image-box img{width:100%;border-radius:4px;box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;object-position:center;}
+    .image-box:after{content:"";position:absolute;inset:28px -28px -28px 28px;border:1px solid var(--gold);z-index:-1;}
+    .steps{display:flex;flex-direction:column;gap:28px;margin-top:4px;}
+    .step{display:flex;gap:24px;}
+    .num{font-family:var(--serif);font-size:35px;line-height:1;color:var(--gold);font-weight:300;min-width:46px;}
+    .step h3{font-family:var(--serif);font-size:25px;color:var(--green);font-weight:400;margin-bottom:8px;line-height:1.15;}
+    .step p{font-size:14px;color:var(--muted);font-weight:300;}
+
+    .about{background:var(--white);}
+    .about .split{grid-template-columns:1.08fr .92fr;}
+    .about-text p{font-size:16px;color:var(--muted);font-weight:300;margin-bottom:22px;}
+    .signature{font-family:var(--serif);font-size:28px;color:var(--green);font-style:italic;margin-top:34px;}
+
+    .cta{
+      background:var(--green);
+      color:var(--white);
+      text-align:center;
+      padding:100px 0;
+    }
+    .cta .title{color:var(--white);font-size:54px;max-width:800px;margin-left:auto;margin-right:auto;}
+    .cta .subtitle{color:rgba(255,255,255,.66);margin-left:auto;margin-right:auto;}
+    .cta .btn{background:var(--gold);border-color:var(--gold);color:var(--green);box-shadow:0 16px 34px rgba(0,0,0,.16);}
+    .cta .btn:hover{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55);}
+    .cta-note{margin-top:22px;color:rgba(255,255,255,.55);font-size:13px;letter-spacing:.4px;}
+
+    footer{background:#30262d;color:rgba(255,255,255,.48);padding:58px 0 34px;font-size:13px;}
+    .footer-grid{display:flex;justify-content:space-between;gap:30px;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:34px;margin-bottom:28px;}
+    .footer-logo{font-family:var(--serif);font-size:25px;color:var(--white);display:block;margin-bottom:8px;}
+    .footer-links{display:flex;gap:28px;}
+    .footer-links a{color:rgba(255,255,255,.52);transition:var(--transition);}
+    .footer-links a:hover{color:var(--gold);}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:12px;}
+    .credit{letter-spacing:1.6px;color:rgba(255,255,255,.62);font-weight:600;}
+
+    @media(max-width:1024px){
+      section{padding:74px 0;}
+      .hero{padding-top:138px;padding-bottom:72px;text-align:center;min-height:auto;}
+      .hero-grid,.split,.about .split{grid-template-columns:1fr;gap:56px;}
+      .hero p,.hero-proof{margin-left:auto;margin-right:auto;}
+      .portrait-wrap{order:-1;}
+      .cards{grid-template-columns:1fr;gap:20px;}
+      .image-box:after{display:none;}
+      .title{font-size:40px;}
+      .hero h1{font-size:50px;}
+      .cta .title{font-size:42px;}
+    }
+
+    @media(max-width:768px){
+      .container{padding:0 20px;}
+      header{padding:24px 0;}
+      .logo{font-size:23px;}
+      .crn{font-size:11px;}
+      section{padding:60px 0;}
+      .hero{padding-top:114px;padding-bottom:56px;}
+      .hero h1{font-size:40px;}
+      .hero p{font-size:15.5px;margin-bottom:28px;}
+      .btn{width:100%;padding:17px 20px;font-size:11px;letter-spacing:1.3px;}
+      .hero-proof{grid-template-columns:1fr;gap:16px;margin-top:34px;padding-top:26px;text-align:left;}
+      .proof-item{display:flex;align-items:center;gap:14px;}
+      .proof-item strong{font-size:28px;margin-bottom:0;min-width:82px;}
+      .portrait-frame{max-width:330px;border-width:7px;}
+      .floating-card{display:none;}
+      .title{font-size:36px;}
+      .subtitle{font-size:15px;margin-bottom:32px;}
+      .card{padding:34px 28px;}
+      .step{gap:18px;}
+      .num{font-size:31px;min-width:40px;}
+      .cta{padding:72px 0;}
+      .cta .title{font-size:36px;}
+      .footer-grid,.footer-bottom{flex-direction:column;text-align:center;}
+      .footer-links{flex-direction:column;gap:16px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="#" class="logo">Ingrid Castilioni</a>
+        <span class="crn">Nutricionista da Mulher</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="tag">Nutrição Feminina</span>
+          <h1>Ajudo mulheres e mães cansadas a recuperarem <em>energia, autoestima e saúde</em>.</h1>
+          <p>Um acompanhamento nutricional acolhedor e estratégico para quem quer voltar a se sentir bem no próprio corpo, melhorar a rotina e cuidar da saúde sem dietas impossíveis.</p>
+          <a class="btn" href="https://api.whatsapp.com/send?1=pt_BR&phone=5511941890625&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn-U57ErnNcCz9tHUW8ph3cSubsXKvbr_u5VdUIiIZZI8krcj-kKxbWZUpsOc_aem_Shm3UREKku-Wk56UAWhBEQ">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.4 0 11.973 0c3.184.001 6.177 1.242 8.426 3.496 2.248 2.253 3.487 5.244 3.484 8.425-.006 6.625-5.347 11.97-11.92 11.97-.215 0-.43-.005-.646-.017l-6.16 1.616-.1-.012zm6.104-3.551l.366.218c1.65.98 3.541 1.498 5.474 1.499 5.518 0 10.01-4.469 10.015-9.972.002-2.666-1.03-5.174-2.907-7.054-1.876-1.88-4.375-2.915-7.042-2.916-5.52 0-10.013 4.47-10.018 9.974-.002 1.996.526 3.946 1.53 5.665l.24.41L2.14 21.82l3.415-.896-.394-.475zm11.758-6.12c-.312-.156-1.848-.912-2.134-1.016-.286-.105-.495-.156-.703.156-.208.312-.806 1.016-.988 1.225-.182.208-.364.234-.676.078-.312-.156-1.318-.486-2.51-1.549-.928-.828-1.554-1.85-1.736-2.162-.182-.312-.02-.48.136-.635.14-.14.312-.364.468-.546.156-.182.208-.312.312-.52.104-.208.052-.39-.026-.546-.078-.156-.703-1.693-.962-2.317-.253-.61-.51-.527-.703-.537-.182-.01-.39-.01-.598-.01-.208 0-.546.078-.832.39-.286.312-1.092 1.067-1.092 2.601 0 1.533 1.118 3.018 1.274 3.226.156.208 2.2 3.359 5.328 4.71.744.321 1.324.513 1.776.657.748.238 1.43.204 1.969.124.6-.09 1.848-.755 2.108-1.446.26-.691.26-1.284.182-1.411-.078-.127-.286-.204-.598-.36z"/></svg>
+            Agendar consulta pelo WhatsApp
+          </a>
+          <div class="hero-proof">
+            <div class="proof-item"><strong>Energia</strong><span>mais disposição para a rotina sem viver no cansaço</span></div>
+            <div class="proof-item"><strong>Saúde</strong><span>estratégias realistas para melhorar o bem-estar feminino</span></div>
+            <div class="proof-item"><strong>Leveza</strong><span>sem dietas impossíveis e com mais constância no dia a dia</span></div>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-frame">
+            <img src="expert.jpg" alt="Nutricionista Ingrid Castilioni">
+          </div>
+          <div class="floating-card">
+            <strong>Ingrid Castilioni</strong>
+            <span>Cuidado nutricional para mulheres que buscam saúde, energia e autoestima.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pain">
+    <div class="container">
+      <div class="center">
+        <span class="tag">Rotina Feminina</span>
+        <h2 class="title">Quando você cuida de tudo, mas acaba se deixando por último</h2>
+        <p class="subtitle">Muitas mulheres vivem cansadas, desorganizadas com a alimentação e frustradas com tentativas que não funcionam. O cuidado nutricional precisa caber na sua vida real para gerar resultado de verdade.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>Cansaço constante</h3>
+          <p>Falta de energia, desânimo e dificuldade de manter constância na rotina podem ser sinais de que seu corpo precisa de uma estratégia nutricional mais inteligente.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18"/><path d="M12 3v18"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>Dietas que não sustentam</h3>
+          <p>Restrições exageradas até parecem promissoras no começo, mas logo geram culpa, desistência e a sensação de que nada funciona no longo prazo.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.35-9.33-9.08C.6 7.72 3.2 4 7.33 4c2.08 0 3.41 1.18 4.67 2.67C13.26 5.18 14.59 4 16.67 4c4.13 0 6.73 3.72 4.66 7.92C19 16.65 12 21 12 21Z"/></svg></div>
+          <h3>Autoestima abalada</h3>
+          <p>Quando a alimentação vira fonte de frustração, isso impacta não só o corpo, mas também a relação com você mesma e com sua rotina.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method">
+    <div class="container">
+      <div class="split">
+        <div class="image-box">
+          <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80" alt="Plano alimentar saudável e acolhedor">
+        </div>
+        <div>
+          <span class="tag">Método Acolhedor</span>
+          <h2 class="title">Uma estratégia nutricional que funciona na sua vida</h2>
+          <p class="subtitle">A consulta é pensada para respeitar sua rotina, seus desafios e seus objetivos, criando um plano alimentar possível de seguir com mais leveza e consistência.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="num">01</div>
+              <div><h3>Avaliação da sua rotina</h3><p>Entendimento completo da sua alimentação, sintomas, horários, rotina e dos fatores que hoje estão afetando sua energia, saúde e autoestima.</p></div>
+            </div>
+            <div class="step">
+              <div class="num">02</div>
+              <div><h3>Plano alimentar possível</h3><p>Uma conduta nutricional individualizada, com escolhas realistas e práticas, sem extremismos e sem dietas impossíveis de manter.</p></div>
+            </div>
+            <div class="step">
+              <div class="num">03</div>
+              <div><h3>Acompanhamento e ajustes</h3><p>Ao longo do processo, o plano evolui com você, ajustando o que for necessário para gerar resultado com mais constância e segurança.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <div class="split">
+        <div class="about-text">
+          <span class="tag">A Profissional</span>
+          <h2 class="title">Ingrid Castilioni</h2>
+          <p>Nutricionista com foco no cuidado da mulher, ajudando pacientes a recuperarem energia, autoestima e saúde por meio de uma alimentação mais estratégica e possível.</p>
+          <p>Minha proposta é acolher a realidade de cada mulher e transformar a nutrição em algo leve, prático e aplicável, sem culpa e sem métodos extremos.</p>
+          <p>Mais do que entregar uma dieta, o acompanhamento busca construir uma relação mais saudável com a alimentação e um processo que realmente faça sentido para a sua vida.</p>
+          <div class="signature">Ingrid Castilioni — Nutricionista da Mulher</div>
+        </div>
+        <div class="image-box">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80" alt="Estilo de vida saudável feminino">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="consulta">
+    <div class="container">
+      <span class="tag">Agendamento</span>
+      <h2 class="title">Dê o próximo passo para cuidar de você com mais leveza</h2>
+      <p class="subtitle">Clique no botão abaixo e fale pelo WhatsApp para receber mais informações sobre a consulta e entender como funciona o acompanhamento.</p>
+      <a class="btn" href="https://api.whatsapp.com/send?1=pt_BR&phone=5511941890625&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn-U57ErnNcCz9tHUW8ph3cSubsXKvbr_u5VdUIiIZZI8krcj-kKxbWZUpsOc_aem_Shm3UREKku-Wk56UAWhBEQ">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.4 0 11.973 0c3.184.001 6.177 1.242 8.426 3.496 2.248 2.253 3.487 5.244 3.484 8.425-.006 6.625-5.347 11.97-11.92 11.97-.215 0-.43-.005-.646-.017l-6.16 1.616-.1-.012zm6.104-3.551l.366.218c1.65.98 3.541 1.498 5.474 1.499 5.518 0 10.01-4.469 10.015-9.972.002-2.666-1.03-5.174-2.907-7.054-1.876-1.88-4.375-2.915-7.042-2.916-5.52 0-10.013 4.47-10.018 9.974-.002 1.996.526 3.946 1.53 5.665l.24.41L2.14 21.82l3.415-.896-.394-.475zm11.758-6.12c-.312-.156-1.848-.912-2.134-1.016-.286-.105-.495-.156-.703.156-.208.312-.806 1.016-.988 1.225-.182.208-.364.234-.676.078-.312-.156-1.318-.486-2.51-1.549-.928-.828-1.554-1.85-1.736-2.162-.182-.312-.02-.48.136-.635.14-.14.312-.364.468-.546.156-.182.208-.312.312-.52.104-.208.052-.39-.026-.546-.078-.156-.703-1.693-.962-2.317-.253-.61-.51-.527-.703-.537-.182-.01-.39-.01-.598-.01-.208 0-.546.078-.832.39-.286.312-1.092 1.067-1.092 2.601 0 1.533 1.118 3.018 1.274 3.226.156.208 2.2 3.359 5.328 4.71.744.321 1.324.513 1.776.657.748.238 1.43.204 1.969.124.6-.09 1.848-.755 2.108-1.446.26-.691.26-1.284.182-1.411-.078-.127-.286-.204-.598-.36z"/></svg>
+        Quero saber mais sobre a consulta
+      </a>
+      <div class="cta-note">Consulta acolhedora • Saúde feminina • Mais energia e autoestima • Sem dietas impossíveis</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="footer-logo">Ingrid Castilioni</a>
+          <p>Nutrição para mulheres que desejam recuperar energia, autoestima e saúde com leveza e estratégia.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#inicio">Início</a>
+          <a href="#consulta">Consulta</a>
+          <a href="https://api.whatsapp.com/send?1=pt_BR&phone=5511941890625&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGn-U57ErnNcCz9tHUW8ph3cSubsXKvbr_u5VdUIiIZZI8krcj-kKxbWZUpsOc_aem_Shm3UREKku-Wk56UAWhBEQ">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ingrid Castilioni. Todos os direitos reservados.</p>
+        <p class="credit">Feito por DORYAN</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nome da imagem da expert: expert.jpg | Coloque esse arquivo na mesma pasta do index.html -->
+</body>
+</html>
